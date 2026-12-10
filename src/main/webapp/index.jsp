@@ -5,8 +5,11 @@
   <title>JSP - Hello World</title>
 </head>
 <body>
-<h1><%= "Hello World!" %></h1>
-<br/>
-<a href="hello-servlet">Hello Servlet</a>
+<div>
+  <h1>欢迎光临花店！</h1>
+  <div>
+    <a href="flowerList">鲜花管理</a>
+  </div>
+</div>
 </body>
 </html>

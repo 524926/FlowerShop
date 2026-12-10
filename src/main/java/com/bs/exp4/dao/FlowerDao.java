@@ -1,0 +1,12 @@
+package com.bs.exp4.dao;
+
+import com.bs.exp4.entity.Flower;
+import com.bs.exp4.entity.vo.PageBean;
+
+import java.util.Map;
+
+public interface FlowerDao {
+
+    // 分页查询鲜花列表
+    PageBean<Flower> queryFlowerList(Map<Object, Object> map, int currentPage, int pageCount, String orderBy);
+}
