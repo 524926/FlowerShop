@@ -22,4 +22,20 @@
         <servlet-name>flowerList</servlet-name>
         <url-pattern>/flowerList</url-pattern>
     </servlet-mapping>
+    <servlet>
+        <servlet-name>flowerAdd</servlet-name>
+        <servlet-class>com.bs.exp4.controller.FlowerAddServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>flowerAdd</servlet-name>
+        <url-pattern>/flowerAdd</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>flowerAddDo</servlet-name>
+        <servlet-class>com.bs.exp4.controller.FlowerAddDoServelt</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>flowerAddDo</servlet-name>
+        <url-pattern>/flowerAddDo</url-pattern>
+    </servlet-mapping>
 </web-app>

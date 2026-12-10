@@ -10,7 +10,7 @@ public class DbUtil {
     private static String dbPwd = "123456";
     private static String jdbcName = "com.mysql.cj.jdbc.Driver";
 
-    public DbUtil() {
+    private DbUtil() {
     }
 
     public static String getDbUrl() {

@@ -159,7 +159,7 @@
     </form>
 
     <div>
-        <input type="button"value="添加鲜花" onclick="location.href=' '">
+        <input type="button"value="添加鲜花" onclick="location.href='flowerAdd'">
     </div>
 </div>
 
