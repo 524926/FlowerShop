@@ -1,4 +1,4 @@
-package com.bs.exp4.entity.vo;
+package com.bs.exp4.vo;
 
 import java.util.List;
 

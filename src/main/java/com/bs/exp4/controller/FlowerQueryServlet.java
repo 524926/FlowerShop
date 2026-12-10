@@ -1,7 +1,7 @@
 package com.bs.exp4.controller;
 
 import com.bs.exp4.entity.Flower;
-import com.bs.exp4.entity.vo.PageBean;
+import com.bs.exp4.vo.PageBean;
 import com.bs.exp4.service.FlowerService;
 import com.bs.exp4.service.impl.FlowerServiceImpl;
 import com.bs.exp4.util.ConstantUtil;

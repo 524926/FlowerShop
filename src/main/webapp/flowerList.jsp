@@ -2,7 +2,7 @@
 <%@ page import="java.util.HashMap" %>
 <%@ page import="java.util.Set" %>
 <%@ page import="java.net.URLEncoder" %>
-<%@ page import="com.bs.exp4.entity.vo.PageBean" %>
+<%@ page import="com.bs.exp4.vo.PageBean" %>
 <%@ page import="com.bs.exp4.entity.Flower" %><%--
   Created by IntelliJ IDEA.
   User: 33177

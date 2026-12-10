@@ -3,7 +3,7 @@ package com.bs.exp4.service.impl;
 import com.bs.exp4.dao.FlowerDao;
 import com.bs.exp4.dao.impl.FlowerDaoImpl;
 import com.bs.exp4.entity.Flower;
-import com.bs.exp4.entity.vo.PageBean;
+import com.bs.exp4.vo.PageBean;
 import com.bs.exp4.service.FlowerService;
 import com.bs.exp4.util.ConstantUtil;
 

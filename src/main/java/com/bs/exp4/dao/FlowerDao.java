@@ -1,7 +1,7 @@
 package com.bs.exp4.dao;
 
 import com.bs.exp4.entity.Flower;
-import com.bs.exp4.entity.vo.PageBean;
+import com.bs.exp4.vo.PageBean;
 
 import java.util.Map;
 
