@@ -4,8 +4,12 @@ import com.bs.exp4.dao.CategoryDao;
 import com.bs.exp4.dao.impl.CategoryDaoImpl;
 import com.bs.exp4.entity.Category;
 import com.bs.exp4.service.CategoryService;
+import com.bs.exp4.util.ConstantUtil;
+import com.bs.exp4.vo.PageBean;
 
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
 public class CategoryServiceImpl implements CategoryService {
     private final CategoryDao categoryDao;
@@ -22,5 +26,17 @@ public class CategoryServiceImpl implements CategoryService {
     public List<Category> queryAllCategories() {
         List<Category> list = categoryDao.queryAllCategoris();
         return list;
+    }
+
+    @Override
+    public PageBean<Category> queryCategoryList(String categoryName, int currentPage, int pageCount, String orderBy) {
+        if (currentPage <= 0){
+            currentPage = ConstantUtil.DEFAULT_PAGE;
+        }
+        if (pageCount <= 0) {
+            pageCount = ConstantUtil.DEFAULT_PAGE_COUNT;
+        }
+
+        return categoryDao.queryCategoryList(categoryName,currentPage,pageCount,orderBy);
     }
 }

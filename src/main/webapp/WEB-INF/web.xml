@@ -38,4 +38,13 @@
         <servlet-name>flowerAddDo</servlet-name>
         <url-pattern>/flowerAddDo</url-pattern>
     </servlet-mapping>
+
+    <servlet>
+        <servlet-name>categoryList</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryQueryServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryList</servlet-name>
+        <url-pattern>/categoryList</url-pattern>
+    </servlet-mapping>
 </web-app>

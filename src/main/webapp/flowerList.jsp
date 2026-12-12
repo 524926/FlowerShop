@@ -13,7 +13,7 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <html>
 <head>
-    <title>鲜花列表</title>
+    <title>鲜花管理</title>
     <style>
         table {
             border-collapse: collapse;   /* 关键：合并相邻边框，不然会双线 */
