@@ -29,8 +29,7 @@ public class FlowerAddServlet extends GenericServlet {
 
         servletRequest.setAttribute("category", categoryService.queryAllCategories());
 
-        RequestDispatcher dispatcher = servletRequest.getRequestDispatcher("/flowerAdd.jsp");
-        dispatcher.forward(servletRequest, servletResponse);
+        servletRequest.getRequestDispatcher("/flowerAdd.jsp").forward(servletRequest, servletResponse);
 
     }
 }

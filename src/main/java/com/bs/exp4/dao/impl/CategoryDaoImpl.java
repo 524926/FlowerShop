@@ -120,4 +120,21 @@ public class CategoryDaoImpl implements CategoryDao {
         }
         return pageBean;
     }
+
+    @Override
+    public boolean addCategory(String categoryName) {
+        LocalDateTime now = LocalDateTime.now();
+        String sql = "insert into category(name,create_time,update_time) values(?,?,?)";
+        try(Connection conn = DbUtil.getConn()){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1,categoryName);
+            pstmt.setObject(2,now);
+            pstmt.setObject(3,now);
+            int i = pstmt.executeUpdate();
+            return i >= 1;
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
+    }
 }

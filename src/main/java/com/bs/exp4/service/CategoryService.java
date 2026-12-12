@@ -11,4 +11,6 @@ public interface CategoryService {
     List<Category> queryAllCategories();
 
     PageBean<Category> queryCategoryList(String categoryName, int currentPage, int defaultPageCount, String orderBy);
+
+    boolean addCategory(String categoryName);
 }

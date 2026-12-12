@@ -47,4 +47,21 @@
         <servlet-name>categoryList</servlet-name>
         <url-pattern>/categoryList</url-pattern>
     </servlet-mapping>
+
+    <servlet>
+        <servlet-name>categoryAddDo</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryAddDoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryAddDo</servlet-name>
+        <url-pattern>/categoryAddDo</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>categoryAdd</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryAddServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryAdd</servlet-name>
+        <url-pattern>/categoryAdd</url-pattern>
+    </servlet-mapping>
 </web-app>

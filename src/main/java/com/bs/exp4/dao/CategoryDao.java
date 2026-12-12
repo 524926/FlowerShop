@@ -11,4 +11,6 @@ public interface CategoryDao {
     List<Category> queryAllCategoris();
 
     PageBean<Category> queryCategoryList(String categoryName, int currentPage, int pageCount, String orderBy);
+
+    boolean addCategory(String categoryName);
 }

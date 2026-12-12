@@ -5,6 +5,7 @@ import com.bs.exp4.dao.impl.CategoryDaoImpl;
 import com.bs.exp4.entity.Category;
 import com.bs.exp4.service.CategoryService;
 import com.bs.exp4.util.ConstantUtil;
+import com.bs.exp4.util.StrUtil;
 import com.bs.exp4.vo.PageBean;
 
 import java.util.HashMap;
@@ -38,5 +39,13 @@ public class CategoryServiceImpl implements CategoryService {
         }
 
         return categoryDao.queryCategoryList(categoryName,currentPage,pageCount,orderBy);
+    }
+
+    @Override
+    public boolean addCategory(String categoryName) {
+        if (StrUtil.isBlank(categoryName)){
+            return false;
+        }
+        return categoryDao.addCategory(categoryName);
     }
 }
