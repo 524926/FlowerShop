@@ -17,4 +17,8 @@ public interface CategoryService {
     Category queryCategoryById(int id);
 
     boolean updateCateogry(int categoryId, String categoryName);
+
+    boolean deleteCategoryById(int categoryId);
+
+    boolean deleteCategoriesBatch(int[] categoryIds);
 }

@@ -65,4 +65,20 @@ public class CategoryServiceImpl implements CategoryService {
             return false;
         return categoryDao.updateCategory(categoryId,categoryName);
     }
+
+    @Override
+    public boolean deleteCategoryById(int categoryId) {
+        if (categoryId <= 1){
+            return false;
+        }
+        return categoryDao.deleteCategoryById(categoryId);
+    }
+
+    @Override
+    public boolean deleteCategoriesBatch(int[] categoryIds) {
+        if (categoryIds==null || categoryIds.length==0){
+            return false;
+        }
+        return categoryDao.deleteCategoriesBatch(categoryIds);
+    }
 }

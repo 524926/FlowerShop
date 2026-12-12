@@ -17,4 +17,8 @@ public interface CategoryDao {
     Category queryCategoryById(int id);
 
     boolean updateCategory(int categoryId, String categoryName);
+
+    boolean deleteCategoryById(int categoryId);
+
+    boolean deleteCategoriesBatch(int[] categoryIds);
 }

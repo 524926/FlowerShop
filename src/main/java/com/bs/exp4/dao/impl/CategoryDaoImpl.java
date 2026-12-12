@@ -116,6 +116,7 @@ public class CategoryDaoImpl implements CategoryDao {
             }
         }catch (Exception e){
             e.printStackTrace();
+            // todo 这里直接抛异常对吗。
             throw new RuntimeException("查询分类列表失败!");
         }
         return pageBean;
@@ -123,6 +124,21 @@ public class CategoryDaoImpl implements CategoryDao {
 
     @Override
     public boolean addCategory(String categoryName) {
+        String count = "select count(*) from category where name = ?";
+        try(Connection conn = DbUtil.getConn()){
+            PreparedStatement pstmt = conn.prepareStatement(count);
+            pstmt.setString(1,categoryName);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()){
+                int i = rs.getInt(1);
+                if (i >= 0){
+                    return false;
+                }
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+
         LocalDateTime now = LocalDateTime.now();
         String sql = "insert into category(name,create_time,update_time) values(?,?,?)";
         try(Connection conn = DbUtil.getConn()){
@@ -178,17 +194,96 @@ public class CategoryDaoImpl implements CategoryDao {
                 }
             }
         }catch (Exception e){
-            throw new RuntimeException("该分类已存在，请重新修改！");
+            return false;
         }
-        String sql = "update category set name = ? where id = ?";
+        String sql = "update category set name = ?,update_time = ? where id = ?";
         try(Connection conn = DbUtil.getConn()){
             PreparedStatement pstmt = conn.prepareStatement(sql);
             pstmt.setString(1,categoryName);
-            pstmt.setInt(2,categoryId);
+            pstmt.setObject(2,LocalDateTime.now());
+            pstmt.setInt(3,categoryId);
             int i = pstmt.executeUpdate();
             return i>=1;
         }catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
+    }
 
+    @Override
+    public boolean deleteCategoryById(int categoryId) {
+
+        try(Connection conn = DbUtil.getConn()) {
+            // 首先查询鲜花表有无关联鲜花，有就不能删
+            if(!haveFlowers(categoryId)){
+                String sql = "delete from category where id = ?";
+                PreparedStatement pstmt1 = conn.prepareStatement(sql);
+                pstmt1.setInt(1,categoryId);
+                int i = pstmt1.executeUpdate();
+                return i>=1;
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    private boolean haveFlowers(int categoryId) {
+        String countFlower = "select count(*) from flower where category_id = ?";
+        try(Connection conn = DbUtil.getConn()){
+            PreparedStatement pstmt = conn.prepareStatement(countFlower);
+            pstmt.setInt(1,categoryId);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()){
+                int count = rs.getInt(1);
+                if (count > 0){
+                    return true;
+                }
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
+    }
+
+    @Override
+    public boolean deleteCategoriesBatch(int[] categoryIds) {
+
+        if (categoryIds == null || categoryIds.length == 0) {
+            return false;
+        }
+
+        for (int id : categoryIds) {
+            if (haveFlowers(id)){
+                return false;
+            }
+        }
+
+        StringBuilder placeholder = new StringBuilder();
+        for (int i = 0; i < categoryIds.length; i++) {
+            placeholder.append(i==0?"?":",?");
+        }
+
+        String sql = "delete from category where id in ( "+placeholder+")";
+        try(Connection conn = DbUtil.getConn()){
+            // 开启事务
+            conn.setAutoCommit(false);
+            try(PreparedStatement pstmt = conn.prepareStatement(sql)) {
+
+                for (int i = 0; i < categoryIds.length; i++) {
+                    pstmt.setInt(i+1,categoryIds[i]);
+                }
+                int i = pstmt.executeUpdate();
+                // 提交事务
+                conn.commit();
+                return i==categoryIds.length;
+            }catch (Exception e){
+                // 出错就回滚
+                conn.rollback();
+                e.printStackTrace();
+            }
+        }catch (Exception e){
+            e.printStackTrace();
         }
         return false;
     }

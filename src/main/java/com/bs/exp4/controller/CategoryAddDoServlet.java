@@ -43,7 +43,7 @@ public class CategoryAddDoServlet extends GenericServlet {
             response.sendRedirect(request.getContextPath()+"/categoryList");
         }else if(!res){
             // 添加失败，跳转到错误页面
-            servletRequest.getRequestDispatcher("/error.jsp").forward(servletRequest,servletResponse);
+            servletRequest.getRequestDispatcher("/error.jsp?msg=调价分类失败").forward(servletRequest,servletResponse);
         }
     }
 }

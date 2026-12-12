@@ -82,4 +82,21 @@
         <url-pattern>/categoryUpdateDo</url-pattern>
     </servlet-mapping>
 
+    <servlet>
+        <servlet-name>categoryDelete</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryDeleteDoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryDelete</servlet-name>
+        <url-pattern>/categoryDelete</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>categoryDeleteMore</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryDeleteMoreDoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryDeleteMore</servlet-name>
+        <url-pattern>/categoryDeleteMore</url-pattern>
+    </servlet-mapping>
+
 </web-app>

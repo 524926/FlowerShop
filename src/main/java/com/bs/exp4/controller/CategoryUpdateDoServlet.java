@@ -48,7 +48,7 @@ public class CategoryUpdateDoServlet extends GenericServlet {
         if (res){
             response.sendRedirect(request.getContextPath()+"/categoryList");
         }else{
-            servletRequest.getRequestDispatcher("/error.jsp").forward(servletRequest,servletResponse);
+            servletRequest.getRequestDispatcher("/error.jsp?msg=修改分类信息失败").forward(servletRequest,servletResponse);
         }
     }
 }

@@ -150,13 +150,13 @@
       return
     }
     document.fm.method = "post"
-    document.fm.action = ""
+    document.fm.action = "categoryDeleteMore"
     document.fm.submit()
   }
 
   function deleteCategory(categoryId) {
     if (confirm("您确定要删除这个分类吗吗？")) {
-      window.location.href = "?categoryId=" + categoryId;
+      window.location.href = "categoryDelete?categoryId=" + categoryId;
     }
   }
 

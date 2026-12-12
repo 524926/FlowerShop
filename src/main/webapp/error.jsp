@@ -12,6 +12,6 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-    <h1>出错了，咋办呢。</h1>
+    <h1><%=request.getParameter("msg")%></h1>
 </body>
 </html>
