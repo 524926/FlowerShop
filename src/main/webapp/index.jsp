@@ -3,6 +3,7 @@
 <html>
 <head>
   <title>花店首页</title>
+  <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 <div>

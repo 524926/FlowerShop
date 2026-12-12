@@ -9,22 +9,7 @@
 <html>
 <head>
     <title>添加分类</title>
-
-    <style>
-        table {
-            border-collapse: collapse;   /* 关键：合并相邻边框，不然会双线 */
-            width: 90%;
-            margin: 20px auto;
-        }
-        th, td {
-            border: 1px solid #333;      /* 每个单元格都加边框 */
-            padding: 8px;
-            text-align: center;
-        }
-        th {
-            background-color: #f2f2f2;   /* 表头灰底，好看点 */
-        }
-    </style>
+    <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
     <div>

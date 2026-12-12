@@ -64,4 +64,22 @@
         <servlet-name>categoryAdd</servlet-name>
         <url-pattern>/categoryAdd</url-pattern>
     </servlet-mapping>
+
+    <servlet>
+        <servlet-name>categoryUpdate</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryUpdateServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryUpdate</servlet-name>
+        <url-pattern>/categoryUpdate</url-pattern>
+    </servlet-mapping>
+    <servlet>
+        <servlet-name>categoryUpdateDo</servlet-name>
+        <servlet-class>com.bs.exp4.controller.CategoryUpdateDoServlet</servlet-class>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>categoryUpdateDo</servlet-name>
+        <url-pattern>/categoryUpdateDo</url-pattern>
+    </servlet-mapping>
+
 </web-app>

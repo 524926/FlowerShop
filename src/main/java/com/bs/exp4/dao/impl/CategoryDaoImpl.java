@@ -137,4 +137,59 @@ public class CategoryDaoImpl implements CategoryDao {
         }
         return false;
     }
+
+    @Override
+    public Category queryCategoryById(int id) {
+        Category category = new Category();
+
+        String sql = "select id,name,create_time,update_time from category where id = ?";
+        try(Connection conn = DbUtil.getConn()){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setInt(1,id);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()){
+                int categoryId = rs.getInt(1);
+                category.setId(id);
+                String name = rs.getString(2);
+                category.setName(name);
+                LocalDateTime createTime = (LocalDateTime) rs.getObject(3);
+                category.setCreateTime(createTime);
+                LocalDateTime update_time = (LocalDateTime) rs.getObject(4);
+                category.setUpdateTime(update_time);
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return category;
+    }
+
+    @Override
+    public boolean updateCategory(int categoryId, String categoryName) {
+        // 先看修改后是否重名
+        String sqlToSameName = "select count(*) from category where name = ?";
+        try(Connection conn = DbUtil.getConn()) {
+            PreparedStatement pstmt = conn.prepareStatement(sqlToSameName);
+            pstmt.setString(1,categoryName);
+            ResultSet rs = pstmt.executeQuery();
+            while (rs.next()){
+                int count = rs.getInt(1);
+                if (count>=1){
+                    return false;
+                }
+            }
+        }catch (Exception e){
+            throw new RuntimeException("该分类已存在，请重新修改！");
+        }
+        String sql = "update category set name = ? where id = ?";
+        try(Connection conn = DbUtil.getConn()){
+            PreparedStatement pstmt = conn.prepareStatement(sql);
+            pstmt.setString(1,categoryName);
+            pstmt.setInt(2,categoryId);
+            int i = pstmt.executeUpdate();
+            return i>=1;
+        }catch (Exception e){
+
+        }
+        return false;
+    }
 }

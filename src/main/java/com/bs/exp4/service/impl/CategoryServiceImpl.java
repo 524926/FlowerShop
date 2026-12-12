@@ -48,4 +48,21 @@ public class CategoryServiceImpl implements CategoryService {
         }
         return categoryDao.addCategory(categoryName);
     }
+
+    @Override
+    public Category queryCategoryById(int id) {
+        if (id==0){
+            throw new RuntimeException("根据id查询分类失败。为啥");
+        }
+        return categoryDao.queryCategoryById(id);
+    }
+
+    @Override
+    public boolean updateCateogry(int categoryId, String categoryName) {
+        if (categoryId == 0)
+            return false;
+        if (StrUtil.isBlank(categoryName))
+            return false;
+        return categoryDao.updateCategory(categoryId,categoryName);
+    }
 }

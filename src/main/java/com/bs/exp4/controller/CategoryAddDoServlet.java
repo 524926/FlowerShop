@@ -7,6 +7,9 @@ import jakarta.servlet.GenericServlet;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
 
 import java.io.IOException;
 
@@ -32,9 +35,12 @@ public class CategoryAddDoServlet extends GenericServlet {
 
         boolean res = categoryService.addCategory(categoryName);
 
+        HttpServletRequest request = (HttpServletRequest) servletRequest;
+        HttpServletResponse response = (HttpServletResponse) servletResponse;
+
         if (res){
             // 添加成功，跳转到分页列表
-            servletRequest.getRequestDispatcher("/categoryList.jsp").forward(servletRequest,servletResponse);
+            response.sendRedirect(request.getContextPath()+"/categoryList");
         }else if(!res){
             // 添加失败，跳转到错误页面
             servletRequest.getRequestDispatcher("/error.jsp").forward(servletRequest,servletResponse);
