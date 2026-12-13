@@ -6,9 +6,11 @@ import com.bs.exp4.vo.PageBean;
 import com.bs.exp4.util.ConstantUtil;
 import com.bs.exp4.util.DbUtil;
 
+import java.math.BigDecimal;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
@@ -103,5 +105,50 @@ public class FlowerDaoImpl implements FlowerDao {
             throw new RuntimeException("查询鲜花列表失败！");
         }
         return pageBean;
+    }
+
+    @Override
+    public boolean addFlower(Flower flower) {
+        String count = "select count(*) from flower where name = ?";
+        try(Connection conn = DbUtil.getConn()){
+            try(PreparedStatement pstmt = conn.prepareStatement(count)){
+                pstmt.setString(1,flower.getName());
+                ResultSet rs = pstmt.executeQuery();
+                while (rs.next()){
+                    int i = rs.getInt(1);
+                    if (i>0){
+                        return false;
+                    }
+                }
+            }
+            String name = flower.getName();
+            String color = flower.getColor();
+            Integer categoryId = flower.getCategoryId();
+            BigDecimal price = flower.getPrice();
+            Integer stock = flower.getStock();
+            String description = flower.getDescription();
+            String photoUrl = flower.getPhotoUrl();
+            boolean status = flower.isStatus();
+            String sql = "insert into flower(name,color,category_id,price,description,photo_url,status,stock,create_time,update_time) values(?,?,?,?,?,?,?,?,?,?)";
+            try(PreparedStatement pstmt = conn.prepareStatement(sql)){
+                pstmt.setString(1,name);
+                pstmt.setString(2,color);
+                pstmt.setInt(3,categoryId);
+                pstmt.setObject(4,price);
+                pstmt.setString(5,description);
+                pstmt.setString(6,photoUrl);
+                pstmt.setBoolean(7,status);
+                pstmt.setInt(8,stock);
+                pstmt.setObject(9, LocalDateTime.now());
+                pstmt.setObject(10,LocalDateTime.now());
+                int i = pstmt.executeUpdate();
+                if (i==1){
+                    return true;
+                }
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return false;
     }
 }

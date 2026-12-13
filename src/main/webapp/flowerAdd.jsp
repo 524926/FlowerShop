@@ -69,16 +69,11 @@
                 </tr>
             </table>
             <div>
-                <input type="button" value="提交" onclick="submitToAdd()">
+                <input type="submit" value="提交">
                 <input type="button" value="返回" onclick="location.href='flowerList'">
             </div>
         </form>
     </div>
 
-<script>
-    function submitToAdd() {
-        document.faddFm.submit();
-    }
-</script>
 </body>
 </html>

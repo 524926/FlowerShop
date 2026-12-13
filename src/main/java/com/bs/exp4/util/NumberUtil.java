@@ -3,9 +3,9 @@ package com.bs.exp4.util;
 import java.math.BigDecimal;
 
 
-public class NumberUtils {
+public class NumberUtil {
 
-    private NumberUtils() {
+    private NumberUtil() {
     }
 
     /**

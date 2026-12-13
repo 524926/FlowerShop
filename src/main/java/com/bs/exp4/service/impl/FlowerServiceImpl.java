@@ -7,6 +7,7 @@ import com.bs.exp4.vo.PageBean;
 import com.bs.exp4.service.FlowerService;
 import com.bs.exp4.util.ConstantUtil;
 
+import java.time.LocalDateTime;
 import java.util.HashMap;
 import java.util.Map;
 
@@ -42,5 +43,19 @@ public class FlowerServiceImpl implements FlowerService {
         // todo 这里缺少对orderby的校验，不能不管，但是因为前面没有写接收orderby的逻辑，暂且先不处理
         // 查询
         return flowerDao.queryFlowerList(map,currentPage,pageCount,orderBy);
+    }
+
+    @Override
+    public boolean addFlower(Flower flower) {
+        if (flower.getCategoryId()==null||flower.getCategoryId()<=0){
+            return false;
+        }
+        if (flower.getStock()==null||flower.getStock()<=-1){
+            return false;
+        }
+        if (flower.getPrice()==null){
+            return false;
+        }
+        return flowerDao.addFlower(flower);
     }
 }

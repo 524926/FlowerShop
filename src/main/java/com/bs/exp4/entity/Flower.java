@@ -1,6 +1,7 @@
 package com.bs.exp4.entity;
 
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 
 public class Flower {
     private Integer id;
@@ -12,6 +13,8 @@ public class Flower {
     private String photoUrl;
     private boolean status;
     private Integer stock;
+    private LocalDateTime createTime;
+    private LocalDateTime updateTime;
 
     private String categoryName;
 
@@ -96,5 +99,21 @@ public class Flower {
 
     public void setCategoryName(String categoryName) {
         this.categoryName = categoryName;
+    }
+
+    public LocalDateTime getCreateTime() {
+        return createTime;
+    }
+
+    public void setCreateTime(LocalDateTime createTime) {
+        this.createTime = createTime;
+    }
+
+    public LocalDateTime getUpdateTime() {
+        return updateTime;
+    }
+
+    public void setUpdateTime(LocalDateTime updateTime) {
+        this.updateTime = updateTime;
     }
 }
