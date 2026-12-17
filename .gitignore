@@ -104,3 +104,4 @@ Thumbs.db
 # 团队项目通常建议保留 package-lock.json 或 yarn.lock 以保证依赖版本一致
 # 如果不想提交，可以取消下面这行的注释
 # package-lock.json
+/src/main/resources/oss.properties

@@ -33,6 +33,11 @@
     <servlet>
         <servlet-name>flowerAddDo</servlet-name>
         <servlet-class>com.bs.exp4.controller.FlowerAddDoServelt</servlet-class>
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>
+            <max-request-size>6291456</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
     </servlet>
     <servlet-mapping>
         <servlet-name>flowerAddDo</servlet-name>
@@ -97,6 +102,20 @@
     <servlet-mapping>
         <servlet-name>categoryDeleteMore</servlet-name>
         <url-pattern>/categoryDeleteMore</url-pattern>
+    </servlet-mapping>
+
+    <servlet>
+        <servlet-name>flowerPhotoUpload</servlet-name>
+        <servlet-class>com.bs.exp4.controller.FlowerPhotoUploadServlet</servlet-class>
+        <multipart-config>
+            <max-file-size>5242880</max-file-size>
+            <max-request-size>6291456</max-request-size>
+            <file-size-threshold>0</file-size-threshold>
+        </multipart-config>
+    </servlet>
+    <servlet-mapping>
+        <servlet-name>flowerPhotoUpload</servlet-name>
+        <url-pattern>/flowerPhotoUpload</url-pattern>
     </servlet-mapping>
 
 </web-app>

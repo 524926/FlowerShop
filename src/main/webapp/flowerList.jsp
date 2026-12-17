@@ -3,7 +3,8 @@
 <%@ page import="java.util.Set" %>
 <%@ page import="java.net.URLEncoder" %>
 <%@ page import="com.bs.exp4.vo.PageBean" %>
-<%@ page import="com.bs.exp4.entity.Flower" %><%--
+<%@ page import="com.bs.exp4.entity.Flower" %>
+<%@ page import="com.bs.exp4.util.StrUtil" %><%--
   Created by IntelliJ IDEA.
   User: 33177
   Date: 2026/12/9
@@ -93,8 +94,25 @@
                     <td>
                         <%=(flower.getDescription()==null||flower.getDescription().isEmpty())?"暂无相关描述":flower.getDescription()%>
                     </td>
-                    <td>
-                        <%=(flower.getPhotoUrl()==null||flower.getPhotoUrl().isEmpty())?"暂无图片":flower.getPhotoUrl()%>
+<%--                    <td>--%>
+<%--                        <%=(flower.getPhotoUrl()==null||flower.getPhotoUrl().isEmpty())?"暂无图片":flower.getPhotoUrl()%>--%>
+<%--                    </td>--%>
+                    <td id="photoTd<%=flower.getId()%>">
+                    <%
+                        String photoUrl = flower.getPhotoUrl();
+                        if (StrUtil.isBlank(photoUrl)){
+                    %>
+                        <div class="photo-upload" onclick="choosePhoto(<%=flower.getId()%>)">
+                            <span>暂无图片</span>
+                            <small>点击上传</small>
+                        </div>
+                    <%
+                        }else{
+                    %>
+                        <img class="flower-photo" src="<%=photoUrl%>" alt="<%=flower.getName()%>" title="点击更换图片" onclick="choosePhoto(<%=flower.getId()%>)">
+                    <%
+                        }
+                    %>
                     </td>
                     <td>
                         <%=flower.getStock()%>
@@ -149,6 +167,7 @@
     </div>
 </div>
 
+<input type="file" id="photoFile" accept="image/*" style="display:none">
 <script>
     function selectAll(currentCheck){
         let ids = document.getElementsByName("checkId")
@@ -183,9 +202,66 @@
         }
     }
 
-    function updateflower(flowerId) {
-        window.location.href = " ?flowerId=" + flowerId;
+    function updateFlower(flowerId) {
+        window.location.href = "?flowerId=" + flowerId;
     }
+
+    const CTX = '<%=request.getContextPath()%>'
+    let currentFlowerId = null
+
+    function choosePhoto(flowerId) {
+        currentFlowerId = flowerId
+        const input = document.getElementById('photoFile')
+        input.valueOf = '' // 允许选择同一个文件
+        input.click()
+    }
+
+    // 选完文件立即上传
+    document.getElementById('photoFile').addEventListener('change',async function(){
+        const file = this.files[0]
+        if(!file) return
+        if(!file.type || file.type.indexOf('image/')!==0){
+            alert('请选择文件！')
+            return
+        }
+        if (file.size > 5 * 1024 * 1024){
+            alert('图片不能超过5MB')
+            return
+        }
+
+        const flowerId = currentFlowerId
+        const td = document.getElementById('photoTd'+flowerId)
+        const oldHtml = td.innerHTML
+        td.innerHTML = '<span class="photo-loading">上传中...</span>'
+
+        const fd = new FormData()
+        fd.append('flowerId',flowerId)
+        fd.append('photo',file)
+
+        try{
+            const resp = await fetch(CTX + '/flowerPhotoUpload',{
+                method:'POST',
+                body:fd,
+                credentials:'same-origin'
+            })
+            if (!resp.ok)
+                throw new Error(date.msg || '上传失败')
+            const img = document.createElement('img')
+            img.className = 'flower-photo'
+            img.alt = '鲜花图片'
+            img.title = '点击更换图片'
+            img.src = data.url
+            img.onclick = function(){
+                choosePhoto(flowerId)
+            }
+
+            td.innerHTML = ''
+            td.appendChild(img)
+        }catch (e){
+            td.innerHTML = oldHtml
+            alert('上传失败：'+e.message)
+        }
+    })
 </script>
 </body>
 </html>

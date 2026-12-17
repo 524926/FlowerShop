@@ -11,4 +11,6 @@ public interface FlowerDao {
     PageBean<Flower> queryFlowerList(Map<Object, Object> map, int currentPage, int pageCount, String orderBy);
 
     boolean addFlower(Flower flower);
+
+    boolean updatePhotoUrl(int flowerId, String photoUrl);
 }

@@ -58,4 +58,12 @@ public class FlowerServiceImpl implements FlowerService {
         }
         return flowerDao.addFlower(flower);
     }
+
+    @Override
+    public boolean updatePhotoUrl(int flowerId, String photoUrl) {
+        if (flowerId <= 0 || photoUrl == null || photoUrl.trim().isEmpty()) {
+            return false;
+        }
+        return flowerDao.updatePhotoUrl(flowerId, photoUrl);
+    }
 }

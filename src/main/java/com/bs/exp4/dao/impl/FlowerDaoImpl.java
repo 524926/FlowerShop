@@ -151,4 +151,19 @@ public class FlowerDaoImpl implements FlowerDao {
         }
         return false;
     }
+
+    @Override
+    public boolean updatePhotoUrl(int flowerId, String photoUrl) {
+        String sql = "update flower set photo_url = ?, update_time = ? where id = ?";
+        try (Connection conn = DbUtil.getConn();
+             PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, photoUrl);
+            pstmt.setObject(2, LocalDateTime.now());
+            pstmt.setInt(3, flowerId);
+            return pstmt.executeUpdate() == 1;
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
 }
